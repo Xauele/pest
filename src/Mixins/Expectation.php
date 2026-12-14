@@ -16,6 +16,7 @@ use Pest\Exceptions\InvalidExpectationValue;
 use Pest\Matchers\Any;
 use Pest\Plugins\Snapshot as SnapshotPlugin;
 use Pest\Support\Arr;
+use Pest\Support\Decimal;
 use Pest\Support\Exporter;
 use Pest\Support\NullClosure;
 use Pest\Support\Str;
@@ -26,6 +27,7 @@ use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
 use ReflectionFunction;
 use ReflectionNamedType;
+use Stringable;
 use Throwable;
 use Traversable;
 
@@ -326,6 +328,22 @@ final class Expectation
     public function toEqualWithDelta(mixed $expected, float $delta, string $message = ''): self
     {
         Assert::assertEqualsWithDelta($expected, $this->value, $delta, $message);
+
+        return $this;
+    }
+
+    /**
+     * @return self<TValue>
+     */
+    public function toEqualDecimal(int|string|Stringable $expected, string $message = ''): self
+    {
+        $expectedDecimal = Decimal::normalize($expected)
+            ?? throw new InvalidArgumentException(sprintf('The expected value [%s] is not a decimal number, such as "-12.50".', $expected));
+
+        $actualDecimal = Decimal::normalize($this->value)
+            ?? InvalidExpectationValue::expected('int|numeric-string|Stringable without an exponent, not float');
+
+        Assert::assertSame($expectedDecimal, $actualDecimal, $message);
 
         return $this;
     }

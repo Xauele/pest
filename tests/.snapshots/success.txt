@@ -956,6 +956,28 @@
   ✓ failures with custom message
   ✓ not failures
 
+   PASS  Tests\Features\Expect\toEqualDecimal
+  ✓ equal decimals pass with dataset "same text"
+  ✓ equal decimals pass with dataset "trailing zeros"
+  ✓ equal decimals pass with dataset "leading zeros"
+  ✓ equal decimals pass with dataset "integer and string"
+  ✓ equal decimals pass with dataset "negative"
+  ✓ equal decimals pass with dataset "positive sign"
+  ✓ equal decimals pass with dataset "negative zero"
+  ✓ equal decimals pass with dataset "stringable"
+  ✓ different decimals fail with a comparison of the normalized decimals
+  ✓ a difference far after the point fails
+  ✓ failures with custom message
+  ✓ not passes for different decimals
+  ✓ not fails for equal decimals
+  ✓ a value that is not a decimal is refused with dataset "float"
+  ✓ a value that is not a decimal is refused with dataset "exponent"
+  ✓ a value that is not a decimal is refused with dataset "text"
+  ✓ a value that is not a decimal is refused with dataset "null"
+  ✓ a value that is not a decimal is refused with dataset "array"
+  ✓ not refuses a float too
+  ✓ an expected value that is not a decimal is refused
+
    PASS  Tests\Features\Expect\toEqualWithDelta
   ✓ pass
   ✓ failures with custom message
@@ -1217,6 +1239,21 @@
   ✓ closure missing type-hint
   ✓ it can handle a non-defined exception
   ✓ it can handle a class not found Error
+
+   PASS  Tests\Features\Expect\toUseFloat
+  ✓ a class without float passes
+  ✓ a class that uses float fails on the line of the first use with dataset "property type"
+  ✓ a class that uses float fails on the line of the first use with dataset "return type"
+  ✓ a class that uses float fails on the line of the first use with dataset "literal"
+  ✓ a class that uses float fails on the line of the first use with dataset "cast"
+  ✓ a class that uses float fails on the line of the first use with dataset "conversion function"
+  ✓ a namespace without float passes
+  ✓ a class that uses float passes the positive expectation with dataset "property type"
+  ✓ a class that uses float passes the positive expectation with dataset "return type"
+  ✓ a class that uses float passes the positive expectation with dataset "literal"
+  ✓ a class that uses float passes the positive expectation with dataset "cast"
+  ✓ a class that uses float passes the positive expectation with dataset "conversion function"
+  ✓ a class without float fails the positive expectation
 
    PASS  Tests\Features\Expect\toUseStrictEquality
   ✓ missing strict equality
@@ -3003,4 +3040,4 @@
   ✓ pass with dataset with ('my-datas-set-value')
   ✓ within describe → pass with dataset with ('my-datas-set-value')
 
-  Tests:    2 deprecated, 4 warnings, 5 incomplete, 2 notices, 40 todos, 47 skipped, 2250 passed (10013 assertions)
+  Tests:    2 deprecated, 4 warnings, 5 incomplete, 2 notices, 40 todos, 47 skipped, 2283 passed (10070 assertions)
