@@ -54,7 +54,7 @@ final readonly class Arbitrary
                 }
             }
 
-            throw new Rejection('The filter rejected '.self::MAXIMUM_FILTER_ATTEMPTS.' values in a row.');
+            throw new Rejection('The filter rejected '.self::MAXIMUM_FILTER_ATTEMPTS.' values in a row: loosen the filter of a generator.');
         });
     }
 

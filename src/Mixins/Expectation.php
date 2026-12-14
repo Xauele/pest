@@ -8,6 +8,7 @@ use BadMethodCallException;
 use Closure;
 use Countable;
 use DateTimeInterface;
+use DOMDocument;
 use Error;
 use Illuminate\Testing\TestResponse;
 use InvalidArgumentException;
@@ -20,6 +21,7 @@ use Pest\Support\Decimal;
 use Pest\Support\Exporter;
 use Pest\Support\NullClosure;
 use Pest\Support\Str;
+use Pest\Support\XmlSchema;
 use Pest\TestSuite;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Constraint\Constraint;
@@ -344,6 +346,24 @@ final class Expectation
             ?? InvalidExpectationValue::expected('int|numeric-string|Stringable without an exponent, not float');
 
         Assert::assertSame($expectedDecimal, $actualDecimal, $message);
+
+        return $this;
+    }
+
+    /**
+     * @return self<TValue>
+     */
+    public function toMatchXmlSchema(string $schema, string $message = ''): self
+    {
+        if (! is_string($this->value) && ! $this->value instanceof DOMDocument) {
+            InvalidExpectationValue::expected('string|DOMDocument');
+        }
+
+        Assert::assertSame(
+            [],
+            XmlSchema::violations($this->value, $schema),
+            $message === '' ? sprintf('The XML does not match the schema [%s].', $schema) : $message,
+        );
 
         return $this;
     }

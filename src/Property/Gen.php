@@ -11,6 +11,8 @@ final class Gen
 {
     private const float LIST_CONTINUATION_PROBABILITY = 0.875;
 
+    private const int DIGITS_OF_THE_LARGEST_INTEGER = 19;
+
     private const string PRINTABLE_ASCII = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 !"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~';
 
     /**
@@ -182,14 +184,27 @@ final class Gen
             throw new InvalidArgumentException(sprintf('The bound [%s] has more than %d decimal places.', $decimal, $scale));
         }
 
+        if (ltrim($parts[2].$fraction, '0') === '') {
+            return 0;
+        }
+
+        if (strlen(ltrim($parts[2], '0')) + $scale > self::DIGITS_OF_THE_LARGEST_INTEGER) {
+            throw self::outOfRange($decimal, $scale);
+        }
+
         $digits = ltrim($parts[2].str_pad($fraction, $scale, '0'), '0');
         $minorUnits = filter_var($parts[1].($digits === '' ? '0' : $digits), FILTER_VALIDATE_INT);
 
         if ($minorUnits === false) {
-            throw new InvalidArgumentException(sprintf('The bound [%s] is outside the range of an integer at scale %d.', $decimal, $scale));
+            throw self::outOfRange($decimal, $scale);
         }
 
         return $minorUnits;
+    }
+
+    private static function outOfRange(string $decimal, int $scale): InvalidArgumentException
+    {
+        return new InvalidArgumentException(sprintf('The bound [%s] is outside the range of an integer at scale %d.', $decimal, $scale));
     }
 
     /**

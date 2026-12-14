@@ -17,7 +17,7 @@ final class Decimal
             return null;
         }
 
-        if (preg_match('/^([+-]?)(\d+)(?:\.(\d+))?$/', (string) $value, $parts) !== 1) {
+        if (preg_match('/^([+-]?)(\d*)(?:\.(\d*))?$/', (string) $value, $parts) !== 1 || $parts[2].($parts[3] ?? '') === '') {
             return null;
         }
 

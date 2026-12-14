@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:etd="http://example.invalid/typy" xmlns="http://example.invalid/faktura" targetNamespace="http://example.invalid/faktura" elementFormDefault="qualified">
+    <xs:import namespace="http://example.invalid/typy" schemaLocation="http://schemas.example.invalid/2026/01/typy.xsd"/>
+    <xs:element name="Faktura">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="NIP" type="etd:TNrNIP"/>
+                <xs:element name="P_15" type="etd:TKwotowy"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

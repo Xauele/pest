@@ -53,7 +53,7 @@ final class FrozenClock implements ClockInterface
         }
 
         try {
-            return new DateTimeImmutable($moment, $timezone);
+            return new DateTimeImmutable($moment, $timezone)->setTimezone($timezone);
         } catch (DateMalformedStringException) {
             throw new InvalidArgumentException(sprintf('The moment [%s] is not a valid date and time, such as "2026-02-01 08:00".', $moment));
         }

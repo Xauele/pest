@@ -78,7 +78,7 @@ final class Choices
         $index = count($this->recorded);
 
         if ($index >= self::MAXIMUM_CHOICES) {
-            throw new Rejection('The generators drew more than '.self::MAXIMUM_CHOICES.' choices for one example.');
+            throw new Rejection('The generators drew more than '.self::MAXIMUM_CHOICES.' choices for one example: lower the sizes of the generators.');
         }
 
         return $index;

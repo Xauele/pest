@@ -35,6 +35,12 @@ it('converts a date time object to the given time zone', function (): void {
     expect($clock->now()->format('Y-m-d H:i e'))->toBe('2026-02-01 08:00 Europe/Warsaw');
 });
 
+it('converts a moment with an offset to the given time zone', function (): void {
+    $clock = freezeTime('2026-02-01T07:00:00+00:00', '+01:00');
+
+    expect($clock->now()->format(DATE_ATOM))->toBe('2026-02-01T08:00:00+01:00');
+});
+
 it('travels across the change to summer time', function (): void {
     $clock = freezeTime('2026-03-29 01:30:00', 'Europe/Warsaw')->travel('+1 hour');
 

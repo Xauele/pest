@@ -964,6 +964,8 @@
   ✓ equal decimals pass with dataset "negative"
   ✓ equal decimals pass with dataset "positive sign"
   ✓ equal decimals pass with dataset "negative zero"
+  ✓ equal decimals pass with dataset "no integer digit"
+  ✓ equal decimals pass with dataset "no fraction digit"
   ✓ equal decimals pass with dataset "stringable"
   ✓ different decimals fail with a comparison of the normalized decimals
   ✓ a difference far after the point fails
@@ -973,6 +975,9 @@
   ✓ a value that is not a decimal is refused with dataset "float"
   ✓ a value that is not a decimal is refused with dataset "exponent"
   ✓ a value that is not a decimal is refused with dataset "text"
+  ✓ a value that is not a decimal is refused with dataset "lone point"
+  ✓ a value that is not a decimal is refused with dataset "lone sign"
+  ✓ a value that is not a decimal is refused with dataset "two points"
   ✓ a value that is not a decimal is refused with dataset "null"
   ✓ a value that is not a decimal is refused with dataset "array"
   ✓ not refuses a float too
@@ -1212,6 +1217,22 @@
   ✓ snapshots of a repeated test are recorded per repetition @ repetition 2 of 3
   ✓ snapshots of a repeated test are recorded per repetition @ repetition 3 of 3
 
+   PASS  Tests\Features\Expect\toMatchXmlSchema
+  ✓ a valid invoice passes
+  ✓ a DOMDocument passes
+  ✓ an invalid invoice fails with each violation and its line
+  ✓ an amount with three decimal places fails
+  ✓ xml that is not well formed fails with dataset "unclosed element"
+  ✓ xml that is not well formed fails with dataset "empty"
+  ✓ failures with custom message
+  ✓ not passes for an invalid invoice
+  ✓ not fails for a valid invoice
+  ✓ an import from the network is refused when no local file has its name
+  ✓ a schema that is not valid is refused
+  ✓ a schema that does not exist is refused
+  ✓ a value that is not xml is refused
+  ✓ the external entity loader of libxml comes back after the validation
+
    PASS  Tests\Features\Expect\toStartWith
   ✓ pass
   ✓ failures
@@ -1247,12 +1268,19 @@
   ✓ a class that uses float fails on the line of the first use with dataset "literal"
   ✓ a class that uses float fails on the line of the first use with dataset "cast"
   ✓ a class that uses float fails on the line of the first use with dataset "conversion function"
+  ✓ a class that uses float fails on the line of the first use with dataset "conversion function in a switch case"
+  ✓ a class that uses float fails on the line of the first use with dataset "imported alias of a conversion function"
+  ✓ a class that uses float fails on the line of the first use with dataset "use after a suppressed use"
+  ✓ a class with only suppressed uses passes
   ✓ a namespace without float passes
   ✓ a class that uses float passes the positive expectation with dataset "property type"
   ✓ a class that uses float passes the positive expectation with dataset "return type"
   ✓ a class that uses float passes the positive expectation with dataset "literal"
   ✓ a class that uses float passes the positive expectation with dataset "cast"
   ✓ a class that uses float passes the positive expectation with dataset "conversion function"
+  ✓ a class that uses float passes the positive expectation with dataset "conversion function in a switch case"
+  ✓ a class that uses float passes the positive expectation with dataset "imported alias of a conversion function"
+  ✓ a class that uses float passes the positive expectation with dataset "use after a suppressed use"
   ✓ a class without float fails the positive expectation
 
    PASS  Tests\Features\Expect\toUseStrictEquality
@@ -1344,6 +1372,7 @@
   ✓ it freezes the clock at the given moment in the given time zone
   ✓ it freezes the clock at the current moment by default
   ✓ it converts a date time object to the given time zone
+  ✓ it converts a moment with an offset to the given time zone
   ✓ it travels across the change to summer time
   ✓ it travels to a moment in the time zone of the clock
   ✓ it refuses a value that is not valid with dataset "moment"
@@ -1490,6 +1519,12 @@
   ✓ it runs the property the given number of times
   ✓ it rejects a number of runs less than one
   ✓ it gives up when a filter rejects each value
+  ✓ it gives the reason when an example draws too many choices
+  ✓ it rejects a property that is a generator
+  ✓ it reports the arguments before a property changes them by reference
+  ✓ it keeps the counterexample when a shrink probe skips the test
+  ✓ it keeps the counterexample when a generator throws during shrinking
+  ✓ it keeps shrinking after a replay that is not simpler
   ✓ it generates integers inside the bounds with dataset "positive"
   ✓ it generates integers inside the bounds with dataset "negative"
   ✓ it generates integers inside the bounds with dataset "mixed"
@@ -1499,6 +1534,8 @@
   ✓ it generates decimals with the exact scale inside the bounds
   ✓ it generates decimals at scale zero
   ✓ it shrinks a decimal to the smallest amount that fails
+  ✓ it rejects a scale that no integer can hold before it builds the bound
+  ✓ it accepts a bound of zero at any scale
   ✓ it rejects a decimal bound that is not a number with dataset "text"
   ✓ it rejects a decimal bound that is not a number with dataset "too precise"
   ✓ it rejects a decimal bound that is not a number with dataset "too large"
@@ -3057,4 +3094,4 @@
   ✓ pass with dataset with ('my-datas-set-value')
   ✓ within describe → pass with dataset with ('my-datas-set-value')
 
-  Tests:    2 deprecated, 4 warnings, 5 incomplete, 2 notices, 40 todos, 47 skipped, 2298 passed (10102 assertions)
+  Tests:    2 deprecated, 4 warnings, 5 incomplete, 2 notices, 40 todos, 47 skipped, 2333 passed (10194 assertions)

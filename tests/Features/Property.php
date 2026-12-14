@@ -109,7 +109,56 @@ it('rejects a number of runs less than one', function (): void {
 it('gives up when a filter rejects each value', function (): void {
     forAll(Gen::integers(0, 10)->filter(fn (int $number): bool => $number > 10))
         ->check(fn (int $number): bool => true);
-})->throws(PropertyUnsatisfiable::class, 'Loosen the filter of a generator.');
+})->throws(PropertyUnsatisfiable::class, 'The filter rejected 100 values in a row: loosen the filter of a generator.');
+
+it('gives the reason when an example draws too many choices', function (): void {
+    forAll(Gen::strings(8193, 8193))->runs(1)->check(fn (string $text): bool => true);
+})->throws(PropertyUnsatisfiable::class, 'choices for one example: lower the sizes of the generators.');
+
+it('rejects a property that is a generator', function (): void {
+    forAll(Gen::integers())->check(function (int $number): Generator {
+        yield $number;
+    });
+})->throws(InvalidArgumentException::class, 'The property is a generator.');
+
+it('reports the arguments before a property changes them by reference', function (): void {
+    $falsified = falsify(fn () => forAll(Gen::constant([1, 0]))->check(function (array &$items): bool {
+        $original = $items;
+        sort($items);
+
+        return $original === $items;
+    }));
+
+    expect($falsified->getMessage())->toContain("0 => 1,\n      1 => 0,");
+});
+
+it('keeps the counterexample when a shrink probe skips the test', function (): void {
+    $falsified = falsify(fn () => forAll(Gen::integers(0, 1))->seed(6)->check(function (int $number): bool {
+        if ($number === 0) {
+            $this->markTestSkipped('zero is out of scope');
+        }
+
+        return false;
+    }));
+
+    expect($falsified->getMessage())->toContain('$number = 1');
+});
+
+it('keeps the counterexample when a generator throws during shrinking', function (): void {
+    $falsified = falsify(fn () => forAll(Gen::integers(0, 1)->map(fn (int $divisor): int => intdiv(1, $divisor)))
+        ->seed(6)
+        ->check(fn (int $quotient): bool => false));
+
+    expect($falsified->getMessage())->toContain('$quotient = 1');
+});
+
+it('keeps shrinking after a replay that is not simpler', function (): void {
+    $value = Gen::oneOf(Gen::shape([Gen::booleans(), Gen::booleans()]), Gen::constant('one'), Gen::constant('two'));
+
+    $falsified = falsify(fn () => forAll($value)->seed(2)->check(fn (array|string $value): bool => false));
+
+    expect($falsified->getMessage())->toContain("\$value = 'one'");
+});
 
 it('generates integers inside the bounds', function (int $min, int $max): void {
     forAll(Gen::integers($min, $max))->check(fn (int $number) => expect($number)->toBeGreaterThanOrEqual($min)->toBeLessThanOrEqual($max));
@@ -142,6 +191,14 @@ it('shrinks a decimal to the smallest amount that fails', function (): void {
         ->check(fn (string $amount): bool => (int) round((float) $amount * 100) < 1999));
 
     expect($falsified->getMessage())->toContain("\$amount = '19.99'");
+});
+
+it('rejects a scale that no integer can hold before it builds the bound', function (): void {
+    Gen::decimals('1', '2', 10_000_000);
+})->throws(InvalidArgumentException::class, 'The bound [1] is outside the range of an integer at scale 10000000.');
+
+it('accepts a bound of zero at any scale', function (): void {
+    forAll(Gen::decimals('0', '0', 30))->runs(1)->check(fn (string $amount): bool => $amount === '0.'.str_repeat('0', 30));
 });
 
 it('rejects a decimal bound that is not a number', function (string $bound, string $message): void {

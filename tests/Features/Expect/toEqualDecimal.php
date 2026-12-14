@@ -15,6 +15,8 @@ test('equal decimals pass', function (int|string|Stringable $actual, int|string|
     'negative' => ['-0.50', '-0.5'],
     'positive sign' => ['+1.00', '1'],
     'negative zero' => ['-0.00', '0'],
+    'no integer digit' => ['.5', '0.5'],
+    'no fraction digit' => ['1.', '1'],
     'stringable' => [new class implements Stringable
     {
         public function __toString(): string
@@ -59,6 +61,9 @@ test('a value that is not a decimal is refused', function (mixed $actual): void 
     'float' => [0.3],
     'exponent' => ['3e-1'],
     'text' => ['zero point three'],
+    'lone point' => ['.'],
+    'lone sign' => ['-'],
+    'two points' => ['0.3.0'],
     'null' => [null],
     'array' => [['0.3']],
 ])->throws(InvalidExpectationValue::class, 'This expectation may only be used on a value of type [int|numeric-string|Stringable without an exponent, not float].');

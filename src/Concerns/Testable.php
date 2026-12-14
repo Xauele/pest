@@ -294,11 +294,13 @@ trait Testable
         try {
             $this->__callClosure($afterEach, func_get_args());
         } finally {
-            parent::tearDown();
+            try {
+                parent::tearDown();
+            } finally {
+                FrozenTime::release();
 
-            FrozenTime::release();
-
-            TestSuite::getInstance()->test = null;
+                TestSuite::getInstance()->test = null;
+            }
         }
     }
 

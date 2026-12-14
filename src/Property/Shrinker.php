@@ -206,10 +206,6 @@ final class Shrinker
      */
     private function consider(array $choices): bool
     {
-        if ($choices === $this->best->choices) {
-            return true;
-        }
-
         if (! $this->isSimpler($choices, $this->best->choices) || ! $this->hasBudget()) {
             return false;
         }
@@ -217,14 +213,12 @@ final class Shrinker
         $this->attempts++;
         $result = ($this->attempt)(Choices::replay($choices));
 
-        if (! $result instanceof Counterexample) {
+        if (! $result instanceof Counterexample || ! $this->isSimpler($result->choices, $this->best->choices)) {
             return false;
         }
 
-        if ($this->isSimpler($result->choices, $this->best->choices)) {
-            $this->best = $result;
-            $this->improvements++;
-        }
+        $this->best = $result;
+        $this->improvements++;
 
         return true;
     }

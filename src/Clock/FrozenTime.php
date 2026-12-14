@@ -6,6 +6,7 @@ namespace Pest\Clock;
 
 use Carbon\Carbon;
 use Carbon\CarbonInterface;
+use Carbon\FactoryImmutable;
 use Closure;
 use Symfony\Component\Clock\Clock as SymfonyClock;
 
@@ -34,7 +35,7 @@ final class FrozenTime
         }
 
         if (class_exists(Carbon::class)) {
-            Carbon::setTestNow(fn (): CarbonInterface => Carbon::instance($clock->now()));
+            FactoryImmutable::getDefaultInstance()->setTestNow(fn (): CarbonInterface => Carbon::instance($clock->now()));
         }
 
         return $clock;
@@ -63,8 +64,9 @@ final class FrozenTime
         }
 
         if (class_exists(Carbon::class)) {
-            $previousCarbonTestNow = Carbon::getTestNow();
-            $restorers[] = fn () => Carbon::setTestNow($previousCarbonTestNow);
+            $carbonFactory = FactoryImmutable::getDefaultInstance();
+            $previousCarbonTestNow = $carbonFactory->getTestNow();
+            $restorers[] = fn () => $carbonFactory->setTestNow($previousCarbonTestNow);
         }
 
         return $restorers;

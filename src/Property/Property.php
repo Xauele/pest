@@ -13,6 +13,7 @@ use PHPUnit\Framework\IncompleteTest;
 use PHPUnit\Framework\SkippedTest;
 use Random\Engine\Xoshiro256StarStar;
 use Random\Randomizer;
+use ReflectionFunction;
 use Throwable;
 
 final class Property
@@ -48,6 +49,10 @@ final class Property
 
     public function check(Closure $property): void
     {
+        if (new ReflectionFunction($property)->isGenerator()) {
+            throw new InvalidArgumentException('The property is a generator. Remove [yield] from the closure, because Pest runs no body of a generator.');
+        }
+
         $seed = $this->seed ?? random_int(0, PHP_INT_MAX);
         $randomizer = new Randomizer(new Xoshiro256StarStar($seed));
         $passed = 0;
@@ -57,29 +62,35 @@ final class Property
             $result = $this->attempt(Choices::random($randomizer), $property);
 
             if ($result instanceof Counterexample) {
-                $shrinker = new Shrinker(fn (Choices $choices): Verdict|Counterexample => $this->attempt($choices, $property), $result);
+                $shrinker = new Shrinker(fn (Choices $choices): Verdict|Counterexample => $this->probe($choices, $property), $result);
 
                 throw new PropertyFalsified($shrinker->shrink(), $property, $passed, $shrinker->improvements(), $seed);
             }
 
-            if ($result === Verdict::Passed) {
-                $passed++;
-            } elseif (++$rejected > $this->runs * self::REJECTIONS_PER_RUN) {
-                throw new PropertyUnsatisfiable($passed, $rejected, $seed);
+            if ($result instanceof Rejection) {
+                if (++$rejected > $this->runs * self::REJECTIONS_PER_RUN) {
+                    throw new PropertyUnsatisfiable($passed, $rejected, $result->getMessage(), $seed);
+                }
+
+                continue;
             }
+
+            $passed++;
         }
     }
 
-    private function attempt(Choices $choices, Closure $property): Verdict|Counterexample
+    private function attempt(Choices $choices, Closure $property): Verdict|Rejection|Counterexample
     {
         try {
             $values = array_map(fn (Arbitrary $arbitrary): mixed => $arbitrary->generate($choices), $this->arbitraries);
-        } catch (Rejection) {
-            return Verdict::Rejected;
+        } catch (Rejection $rejection) {
+            return $rejection;
         }
 
+        $arguments = $values;
+
         try {
-            $result = $property(...$values);
+            $result = $property(...$arguments);
 
             if (is_bool($result)) {
                 Assert::assertTrue($result, 'The property returned false.');
@@ -91,5 +102,16 @@ final class Property
         }
 
         return Verdict::Passed;
+    }
+
+    private function probe(Choices $choices, Closure $property): Verdict|Counterexample
+    {
+        try {
+            $result = $this->attempt($choices, $property);
+        } catch (Throwable) {
+            return Verdict::Rejected;
+        }
+
+        return $result instanceof Rejection ? Verdict::Rejected : $result;
     }
 }
