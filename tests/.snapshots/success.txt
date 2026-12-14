@@ -956,6 +956,33 @@
   ✓ failures with custom message
   ✓ not failures
 
+   PASS  Tests\Features\Expect\toEqualDecimal
+  ✓ equal decimals pass with dataset "same text"
+  ✓ equal decimals pass with dataset "trailing zeros"
+  ✓ equal decimals pass with dataset "leading zeros"
+  ✓ equal decimals pass with dataset "integer and string"
+  ✓ equal decimals pass with dataset "negative"
+  ✓ equal decimals pass with dataset "positive sign"
+  ✓ equal decimals pass with dataset "negative zero"
+  ✓ equal decimals pass with dataset "no integer digit"
+  ✓ equal decimals pass with dataset "no fraction digit"
+  ✓ equal decimals pass with dataset "stringable"
+  ✓ different decimals fail with a comparison of the normalized decimals
+  ✓ a difference far after the point fails
+  ✓ failures with custom message
+  ✓ not passes for different decimals
+  ✓ not fails for equal decimals
+  ✓ a value that is not a decimal is refused with dataset "float"
+  ✓ a value that is not a decimal is refused with dataset "exponent"
+  ✓ a value that is not a decimal is refused with dataset "text"
+  ✓ a value that is not a decimal is refused with dataset "lone point"
+  ✓ a value that is not a decimal is refused with dataset "lone sign"
+  ✓ a value that is not a decimal is refused with dataset "two points"
+  ✓ a value that is not a decimal is refused with dataset "null"
+  ✓ a value that is not a decimal is refused with dataset "array"
+  ✓ not refuses a float too
+  ✓ an expected value that is not a decimal is refused
+
    PASS  Tests\Features\Expect\toEqualWithDelta
   ✓ pass
   ✓ failures with custom message
@@ -1190,6 +1217,22 @@
   ✓ snapshots of a repeated test are recorded per repetition @ repetition 2 of 3
   ✓ snapshots of a repeated test are recorded per repetition @ repetition 3 of 3
 
+   PASS  Tests\Features\Expect\toMatchXmlSchema
+  ✓ a valid invoice passes
+  ✓ a DOMDocument passes
+  ✓ an invalid invoice fails with each violation and its line
+  ✓ an amount with three decimal places fails
+  ✓ xml that is not well formed fails with dataset "unclosed element"
+  ✓ xml that is not well formed fails with dataset "empty"
+  ✓ failures with custom message
+  ✓ not passes for an invalid invoice
+  ✓ not fails for a valid invoice
+  ✓ an import from the network is refused when no local file has its name
+  ✓ a schema that is not valid is refused
+  ✓ a schema that does not exist is refused
+  ✓ a value that is not xml is refused
+  ✓ the external entity loader of libxml comes back after the validation
+
    PASS  Tests\Features\Expect\toStartWith
   ✓ pass
   ✓ failures
@@ -1217,6 +1260,30 @@
   ✓ closure missing type-hint
   ✓ it can handle a non-defined exception
   ✓ it can handle a class not found Error
+
+   PASS  Tests\Features\Expect\toUseFloat
+  ✓ a class without float passes
+  ✓ a class that uses float fails on the line of the first use with dataset "property type"
+  ✓ a class that uses float fails on the line of the first use with dataset "return type"
+  ✓ a class that uses float fails on the line of the first use with dataset "literal"
+  ✓ a class that uses float fails on the line of the first use with dataset "cast"
+  ✓ a class that uses float fails on the line of the first use with dataset "conversion function"
+  ✓ a class that uses float fails on the line of the first use with dataset "conversion function in a switch case"
+  ✓ a class that uses float fails on the line of the first use with dataset "imported alias of a conversion function"
+  ✓ a class that uses float fails on the line of the first use with dataset "use after a suppressed use"
+  ✓ a class that uses float fails on the line of the first use with dataset "union with an intersection group"
+  ✓ a class with only suppressed uses passes
+  ✓ a namespace without float passes
+  ✓ a class that uses float passes the positive expectation with dataset "property type"
+  ✓ a class that uses float passes the positive expectation with dataset "return type"
+  ✓ a class that uses float passes the positive expectation with dataset "literal"
+  ✓ a class that uses float passes the positive expectation with dataset "cast"
+  ✓ a class that uses float passes the positive expectation with dataset "conversion function"
+  ✓ a class that uses float passes the positive expectation with dataset "conversion function in a switch case"
+  ✓ a class that uses float passes the positive expectation with dataset "imported alias of a conversion function"
+  ✓ a class that uses float passes the positive expectation with dataset "use after a suppressed use"
+  ✓ a class that uses float passes the positive expectation with dataset "union with an intersection group"
+  ✓ a class without float fails the positive expectation
 
    PASS  Tests\Features\Expect\toUseStrictEquality
   ✓ missing strict equality
@@ -1302,6 +1369,24 @@
   ✓ it does not leak dynamic properties between retries
   ! it clears output buffer between retries when expectOutputString is used → Creation of dynamic property PHPUnit\Framework\TestCase\OutputBuffer::$expectedString is deprecated
   ✓ it preserves output between retries when no output expectation is set
+
+   PASS  Tests\Features\FreezeTime
+  ✓ it freezes the clock at the given moment in the given time zone
+  ✓ it freezes the clock at the current moment by default
+  ✓ it converts a date time object to the given time zone
+  ✓ it converts a moment with an offset to the given time zone
+  ✓ it travels across the change to summer time
+  ✓ it travels to a moment in the time zone of the clock
+  ✓ it refuses a value that is not valid with dataset "moment"
+  ✓ it refuses a value that is not valid with dataset "time zone"
+  ✓ it refuses a value that is not valid with dataset "modifier"
+  ✓ it freezes the global clock of symfony
+  ✓ it freezes the clock of carbon
+  ✓ it freezes the time for the next test
+  ✓ it releases the time after each test
+  ✓ it gives back the clocks that the libraries had before
+  ✓ it keeps the first clocks of the libraries when the time is frozen two times
+  ✓ it is a clock of the PSR-20 standard
 
    WARN  Tests\Features\Helpers
   ✓ it can set/get properties on $this
@@ -1421,6 +1506,52 @@
   ✓ it may be associated with an pr #1, #2
   ✓ nested → it may be associated with an pr #1, #4, #5, #6, #3
   // an note between an the pr
+
+   PASS  Tests\Features\Property
+  ✓ it passes when each example holds
+  ✓ it accepts a property that returns true
+  ✓ it fails when the property returns false
+  ✓ it shrinks an integer to the smallest counterexample
+  ✓ it shrinks a negative integer toward zero
+  ✓ it shrinks a list to the shortest counterexample
+  ✓ it shrinks each argument
+  ✓ it keeps the message of the original failure
+  ✓ it treats an exception as a failure
+  ✓ it reproduces the same counterexample with the same seed
+  ✓ it runs the property the given number of times
+  ✓ it rejects a number of runs less than one
+  ✓ it gives up when a filter rejects each value
+  ✓ it gives the reason when an example draws too many choices
+  ✓ it rejects a property that is a generator
+  ✓ it rejects a property that returns a generator of another function
+  ✓ it reports the arguments before a property changes them by reference
+  ✓ it keeps the counterexample when a shrink probe skips the test
+  ✓ it keeps the counterexample when a generator throws during shrinking
+  ✓ it keeps shrinking after a replay that is not simpler
+  ✓ it generates integers inside the bounds with dataset "positive"
+  ✓ it generates integers inside the bounds with dataset "negative"
+  ✓ it generates integers inside the bounds with dataset "mixed"
+  ✓ it generates integers inside the bounds with dataset "single"
+  ✓ it generates integers inside the bounds with dataset "full range"
+  ✓ it rejects integer bounds in the wrong order
+  ✓ it generates decimals with the exact scale inside the bounds
+  ✓ it generates decimals at scale zero
+  ✓ it shrinks a decimal to the smallest amount that fails
+  ✓ it rejects a scale that no integer can hold before it builds the bound
+  ✓ it accepts a bound with leading zeros after the point at a large scale
+  ✓ it accepts a bound of zero at any scale
+  ✓ it rejects a decimal bound that is not a number with dataset "text"
+  ✓ it rejects a decimal bound that is not a number with dataset "too precise"
+  ✓ it rejects a decimal bound that is not a number with dataset "too large"
+  ✓ it generates strings from the alphabet inside the length bounds
+  ✓ it rejects an empty alphabet
+  ✓ it generates lists inside the size bounds
+  ✓ it picks one of the given values
+  ✓ it picks one of the given generators
+  ✓ it rejects an empty choice with dataset "elements"
+  ✓ it rejects an empty choice with dataset "generators"
+  ✓ it generates an array of a fixed shape
+  ✓ it maps and binds generated values
 
    PASS  Tests\Features\References
   ✓ it can reference a specific class
@@ -2673,6 +2804,11 @@
   ✓ it ensures the given closures reports the correct class name
   ✓ it ensures the given closures reports the correct class name and suggests the [pest()] function
 
+   PASS  Tests\Unit\Support\FloatUsage
+  ✓ it ignores a function that a namespaced group import names floatval
+  ✓ it finds a call through a global alias
+  ✓ it finds float next to an intersection group on either side
+
    PASS  Tests\Unit\Support\Git
   ✓ it raises a timed out command instead of answering with ('result')
   ✓ it raises a timed out command instead of answering with ('raw')
@@ -2967,4 +3103,4 @@
   ✓ pass with dataset with ('my-datas-set-value')
   ✓ within describe → pass with dataset with ('my-datas-set-value')
 
-  Tests:    2 deprecated, 4 warnings, 5 incomplete, 2 notices, 40 todos, 47 skipped, 2216 passed (4844 assertions)
+  Tests:    2 deprecated, 4 warnings, 5 incomplete, 2 notices, 40 todos, 47 skipped, 2340 passed (10204 assertions)

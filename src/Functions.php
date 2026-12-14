@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use Pest\Browser\Api\ArrayablePendingAwaitablePage;
 use Pest\Browser\Api\PendingAwaitablePage;
+use Pest\Clock\FrozenClock;
+use Pest\Clock\FrozenTime;
 use Pest\Configuration;
 use Pest\Exceptions\AfterAllWithinDescribe;
 use Pest\Exceptions\BeforeAllWithinDescribe;
@@ -16,6 +18,8 @@ use Pest\PendingCalls\BeforeEachCall;
 use Pest\PendingCalls\DescribeCall;
 use Pest\PendingCalls\TestCall;
 use Pest\PendingCalls\UsesCall;
+use Pest\Property\Arbitrary;
+use Pest\Property\Property;
 use Pest\Repositories\DatasetsRepository;
 use Pest\Support\Backtrace;
 use Pest\Support\Container;
@@ -222,6 +226,23 @@ if (! function_exists('mutates')) {
         if (! is_array($paths)) {
             $configurationRepository->globalConfiguration('default')->class(...$targets); // @phpstan-ignore-line
         }
+    }
+}
+
+if (! function_exists('forAll')) {
+    /**
+     * @param  Arbitrary<mixed>  ...$arbitraries
+     */
+    function forAll(Arbitrary ...$arbitraries): Property
+    {
+        return new Property(array_values($arbitraries));
+    }
+}
+
+if (! function_exists('freezeTime')) {
+    function freezeTime(DateTimeInterface|string $moment = 'now', DateTimeZone|string|null $timezone = null): FrozenClock
+    {
+        return FrozenTime::freeze(FrozenClock::at($moment, $timezone));
     }
 }
 
