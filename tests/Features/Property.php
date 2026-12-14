@@ -29,23 +29,24 @@ it('accepts a property that returns true', function (): void {
 });
 
 it('fails when the property returns false', function (): void {
-    forAll(Gen::integers(0, 10))->runs(50)->check(fn (int $value): bool => $value < 10);
+    forAll(Gen::integers(0, 10))->seed(1)->runs(50)->check(fn (int $value): bool => $value < 10);
 })->throws(PropertyFalsified::class, 'The property returned false.');
 
 it('shrinks an integer to the smallest counterexample', function (): void {
-    $falsified = falsify(fn () => forAll(Gen::integers())->check(fn (int $number): bool => $number < 1000));
+    $falsified = falsify(fn () => forAll(Gen::integers())->seed(1)->check(fn (int $number): bool => $number < 1000));
 
     expect($falsified->getMessage())->toContain('$number = 1000');
 });
 
 it('shrinks a negative integer toward zero', function (): void {
-    $falsified = falsify(fn () => forAll(Gen::integers(-10_000, 10_000))->check(fn (int $number): bool => $number > -50));
+    $falsified = falsify(fn () => forAll(Gen::integers(-10_000, 10_000))->seed(1)->check(fn (int $number): bool => $number > -50));
 
     expect($falsified->getMessage())->toContain('$number = -50');
 });
 
 it('shrinks a list to the shortest counterexample', function (): void {
     $falsified = falsify(fn () => forAll(Gen::lists(Gen::integers(0, 1000)))
+        ->seed(1)
         ->check(fn (array $amounts): bool => array_sum($amounts) < 100));
 
     expect($falsified->getMessage())->toContain("\$amounts = Array &0 [\n      0 => 100,\n  ]");
@@ -53,6 +54,7 @@ it('shrinks a list to the shortest counterexample', function (): void {
 
 it('shrinks each argument', function (): void {
     $falsified = falsify(fn () => forAll(Gen::integers(0, 1000), Gen::strings())
+        ->seed(1)
         ->check(fn (int $count, string $text): bool => $count < 10 || strlen($text) < 3));
 
     expect($falsified->getMessage())
@@ -62,6 +64,7 @@ it('shrinks each argument', function (): void {
 
 it('keeps the message of the original failure', function (): void {
     $falsified = falsify(fn () => forAll(Gen::integers(0, 100))
+        ->seed(1)
         ->check(fn (int $number) => expect($number)->toBeLessThan(50)));
 
     expect($falsified->getMessage())
@@ -72,6 +75,7 @@ it('keeps the message of the original failure', function (): void {
 
 it('treats an exception as a failure', function (): void {
     $falsified = falsify(fn () => forAll(Gen::integers(0, 100))
+        ->seed(1)
         ->check(fn (int $divisor): int => intdiv(100, $divisor)));
 
     expect($falsified->getMessage())->toContain('$divisor = 0')
@@ -134,6 +138,7 @@ it('generates decimals at scale zero', function (): void {
 
 it('shrinks a decimal to the smallest amount that fails', function (): void {
     $falsified = falsify(fn () => forAll(Gen::decimals('0.00', '10000.00'))
+        ->seed(1)
         ->check(fn (string $amount): bool => (int) round((float) $amount * 100) < 1999));
 
     expect($falsified->getMessage())->toContain("\$amount = '19.99'");
