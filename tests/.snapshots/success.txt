@@ -1521,6 +1521,7 @@
   ✓ it gives up when a filter rejects each value
   ✓ it gives the reason when an example draws too many choices
   ✓ it rejects a property that is a generator
+  ✓ it rejects a property that returns a generator of another function
   ✓ it reports the arguments before a property changes them by reference
   ✓ it keeps the counterexample when a shrink probe skips the test
   ✓ it keeps the counterexample when a generator throws during shrinking
@@ -3094,4 +3095,4 @@
   ✓ pass with dataset with ('my-datas-set-value')
   ✓ within describe → pass with dataset with ('my-datas-set-value')
 
-  Tests:    2 deprecated, 4 warnings, 5 incomplete, 2 notices, 40 todos, 47 skipped, 2333 passed (10194 assertions)
+  Tests:    2 deprecated, 4 warnings, 5 incomplete, 2 notices, 40 todos, 47 skipped, 2334 passed (10196 assertions)

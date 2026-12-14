@@ -119,7 +119,17 @@ it('rejects a property that is a generator', function (): void {
     forAll(Gen::integers())->check(function (int $number): Generator {
         yield $number;
     });
-})->throws(InvalidArgumentException::class, 'The property is a generator.');
+})->throws(InvalidArgumentException::class, 'The property returned a Generator.');
+
+it('rejects a property that returns a generator of another function', function (): void {
+    $checks = function (int $number): Generator {
+        expect($number)->toBeLessThan(0);
+
+        yield $number;
+    };
+
+    forAll(Gen::integers(0, 10))->check(fn (int $number): Generator => $checks($number));
+})->throws(InvalidArgumentException::class, 'The property returned a Generator.');
 
 it('reports the arguments before a property changes them by reference', function (): void {
     $falsified = falsify(fn () => forAll(Gen::constant([1, 0]))->check(function (array &$items): bool {

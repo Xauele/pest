@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Pest\Property;
 
 use Closure;
+use Generator;
 use Pest\Exceptions\InvalidArgumentException;
 use Pest\Exceptions\PropertyFalsified;
 use Pest\Exceptions\PropertyUnsatisfiable;
@@ -13,7 +14,6 @@ use PHPUnit\Framework\IncompleteTest;
 use PHPUnit\Framework\SkippedTest;
 use Random\Engine\Xoshiro256StarStar;
 use Random\Randomizer;
-use ReflectionFunction;
 use Throwable;
 
 final class Property
@@ -49,10 +49,6 @@ final class Property
 
     public function check(Closure $property): void
     {
-        if (new ReflectionFunction($property)->isGenerator()) {
-            throw new InvalidArgumentException('The property is a generator. Remove [yield] from the closure, because Pest runs no body of a generator.');
-        }
-
         $seed = $this->seed ?? random_int(0, PHP_INT_MAX);
         $randomizer = new Randomizer(new Xoshiro256StarStar($seed));
         $passed = 0;
@@ -92,10 +88,14 @@ final class Property
         try {
             $result = $property(...$arguments);
 
+            if ($result instanceof Generator) {
+                throw new InvalidArgumentException('The property returned a Generator. Remove [yield] from the property, because Pest runs no body of a Generator.');
+            }
+
             if (is_bool($result)) {
                 Assert::assertTrue($result, 'The property returned false.');
             }
-        } catch (SkippedTest|IncompleteTest $signal) {
+        } catch (SkippedTest|IncompleteTest|InvalidArgumentException $signal) {
             throw $signal;
         } catch (Throwable $failure) {
             return new Counterexample($choices->recorded(), $values, $failure);
