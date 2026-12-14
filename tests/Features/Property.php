@@ -207,6 +207,12 @@ it('rejects a scale that no integer can hold before it builds the bound', functi
     Gen::decimals('1', '2', 10_000_000);
 })->throws(InvalidArgumentException::class, 'The bound [1] is outside the range of an integer at scale 10000000.');
 
+it('accepts a bound with leading zeros after the point at a large scale', function (): void {
+    forAll(Gen::decimals('0.00000000000000000001', '0.00000000000000000001', 20))
+        ->runs(1)
+        ->check(fn (string $amount): bool => $amount === '0.00000000000000000001');
+});
+
 it('accepts a bound of zero at any scale', function (): void {
     forAll(Gen::decimals('0', '0', 30))->runs(1)->check(fn (string $amount): bool => $amount === '0.'.str_repeat('0', 30));
 });

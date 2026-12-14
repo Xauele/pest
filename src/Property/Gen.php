@@ -188,7 +188,7 @@ final class Gen
             return 0;
         }
 
-        if (strlen(ltrim($parts[2], '0')) + $scale > self::DIGITS_OF_THE_LARGEST_INTEGER) {
+        if (strlen(ltrim($parts[2].$fraction, '0')) + $scale - strlen($fraction) > self::DIGITS_OF_THE_LARGEST_INTEGER) {
             throw self::outOfRange($decimal, $scale);
         }
 
