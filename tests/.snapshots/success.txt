@@ -1340,6 +1340,23 @@
   ! it clears output buffer between retries when expectOutputString is used → Creation of dynamic property PHPUnit\Framework\TestCase\OutputBuffer::$expectedString is deprecated
   ✓ it preserves output between retries when no output expectation is set
 
+   PASS  Tests\Features\FreezeTime
+  ✓ it freezes the clock at the given moment in the given time zone
+  ✓ it freezes the clock at the current moment by default
+  ✓ it converts a date time object to the given time zone
+  ✓ it travels across the change to summer time
+  ✓ it travels to a moment in the time zone of the clock
+  ✓ it refuses a value that is not valid with dataset "moment"
+  ✓ it refuses a value that is not valid with dataset "time zone"
+  ✓ it refuses a value that is not valid with dataset "modifier"
+  ✓ it freezes the global clock of symfony
+  ✓ it freezes the clock of carbon
+  ✓ it freezes the time for the next test
+  ✓ it releases the time after each test
+  ✓ it gives back the clocks that the libraries had before
+  ✓ it keeps the first clocks of the libraries when the time is frozen two times
+  ✓ it is a clock of the PSR-20 standard
+
    WARN  Tests\Features\Helpers
   ✓ it can set/get properties on $this
   ! it gets null if property do not exist → Undefined property Tests\Features\Helpers::$wqdwqdqw
@@ -3040,4 +3057,4 @@
   ✓ pass with dataset with ('my-datas-set-value')
   ✓ within describe → pass with dataset with ('my-datas-set-value')
 
-  Tests:    2 deprecated, 4 warnings, 5 incomplete, 2 notices, 40 todos, 47 skipped, 2283 passed (10070 assertions)
+  Tests:    2 deprecated, 4 warnings, 5 incomplete, 2 notices, 40 todos, 47 skipped, 2298 passed (10102 assertions)

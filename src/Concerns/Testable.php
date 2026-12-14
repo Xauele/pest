@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Pest\Concerns;
 
 use Closure;
+use Pest\Clock\FrozenTime;
 use Pest\Exceptions\DatasetArgumentsMismatch;
 use Pest\Panic;
 use Pest\Plugins\Tia;
@@ -294,6 +295,8 @@ trait Testable
             $this->__callClosure($afterEach, func_get_args());
         } finally {
             parent::tearDown();
+
+            FrozenTime::release();
 
             TestSuite::getInstance()->test = null;
         }

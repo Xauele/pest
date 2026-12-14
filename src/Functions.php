@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use Pest\Browser\Api\ArrayablePendingAwaitablePage;
 use Pest\Browser\Api\PendingAwaitablePage;
+use Pest\Clock\FrozenClock;
+use Pest\Clock\FrozenTime;
 use Pest\Configuration;
 use Pest\Exceptions\AfterAllWithinDescribe;
 use Pest\Exceptions\BeforeAllWithinDescribe;
@@ -234,6 +236,13 @@ if (! function_exists('forAll')) {
     function forAll(Arbitrary ...$arbitraries): Property
     {
         return new Property(array_values($arbitraries));
+    }
+}
+
+if (! function_exists('freezeTime')) {
+    function freezeTime(DateTimeInterface|string $moment = 'now', DateTimeZone|string|null $timezone = null): FrozenClock
+    {
+        return FrozenTime::freeze(FrozenClock::at($moment, $timezone));
     }
 }
 
