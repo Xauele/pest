@@ -68,6 +68,34 @@ final readonly class OppositeExpectation
     }
 
     /**
+     * @param  iterable<string, mixed>|iterable<int, string>  $names
+     * @return Expectation<TValue>
+     */
+    public function toHaveProperties(iterable $names, string $message = ''): Expectation
+    {
+        $isEmpty = true;
+
+        foreach ($names as $name => $value) {
+            $isEmpty = false;
+            $arguments = is_int($name) ? [$value] : [$name, $value];
+
+            try {
+                $this->original->toHaveProperties([$name => $value]);
+            } catch (ExpectationFailedException) {
+                continue;
+            }
+
+            $this->throwExpectationFailedException('toHaveProperty', $message === '' ? $arguments : [...$arguments, $message]);
+        }
+
+        if ($isEmpty) {
+            $this->throwExpectationFailedException('toHaveProperties', [[]]);
+        }
+
+        return $this->original;
+    }
+
+    /**
      * @return Expectation<TValue>
      */
     public function toContain(mixed ...$needles): Expectation
