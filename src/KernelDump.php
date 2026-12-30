@@ -12,6 +12,8 @@ final class KernelDump
 {
     private string $buffer = '';
 
+    private int $level = 0;
+
     public function __construct(
         private readonly OutputInterface $output,
     ) {
@@ -29,6 +31,8 @@ final class KernelDump
 
             return '';
         });
+
+        $this->level = ob_get_level();
     }
 
     public function disable(): void
@@ -43,6 +47,16 @@ final class KernelDump
     public function terminate(): void
     {
         $this->disable();
+        $this->close();
+    }
+
+    private function close(): void
+    {
+        while ($this->level > 0 && ob_get_level() >= $this->level) {
+            if (! ob_end_clean()) {
+                return;
+            }
+        }
     }
 
     private function flush(): void

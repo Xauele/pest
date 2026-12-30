@@ -3122,6 +3122,10 @@
    PASS  Tests\Visual\ParallelWorkerAutoload
   ✓ loads the autoloader of the parent process in a parallel worker
 
+   PASS  Tests\Visual\PrematureExit
+  ✓ a test that ends the process is named in the output with dataset "serial"
+  ✓ a test that ends the process is named in the output with dataset "parallel"
+
    PASS  Tests\Visual\Shard
   ✓ an empty shard runs no tests with dataset "sequential"
   ✓ an empty shard runs no tests with dataset "parallel"
@@ -3169,4 +3173,4 @@
   ✓ pass with dataset with ('my-datas-set-value')
   ✓ within describe → pass with dataset with ('my-datas-set-value')
 
-  Tests:    2 deprecated, 4 warnings, 5 incomplete, 2 notices, 40 todos, 53 skipped, 2400 passed (5143 assertions)
+  Tests:    2 deprecated, 4 warnings, 5 incomplete, 2 notices, 40 todos, 53 skipped, 2402 passed (5149 assertions)
